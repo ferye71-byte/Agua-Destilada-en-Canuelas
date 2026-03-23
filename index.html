@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agua Destilada | Tienda Oficial</title>
+    <style>
+        :root { 
+            --naranja: #ff6600; 
+            --negro: #0a0a0a; 
+            --tarjeta: #151515; 
+            --blanco: #ffffff; 
+        }
+        
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: var(--negro); 
+            color: var(--blanco); 
+            line-height: 1.6;
+        }
+
+        header { 
+            background: #000; 
+            border-bottom: 3px solid var(--naranja); 
+            padding: 20px; 
+            text-align: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+
+        .logo-text { 
+            color: var(--naranja); 
+            font-size: 2.2rem; 
+            font-weight: 900; 
+            margin-bottom: 10px; 
+            display: block; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+        }
+
+        nav button { 
+            background: none; 
+            border: 2px solid transparent; 
+            color: #fff; 
+            font-weight: bold; 
+            padding: 10px 25px; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            transition: 0.3s; 
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        nav button.active { 
+            color: var(--naranja); 
+            border-bottom: 2px solid var(--naranja); 
+        }
+
+        .container { 
+            max-width: 1000px; 
+            margin: 40px auto; 
+            padding: 0 20px; 
+        }
+
+        .seccion { display: none; }
+        .activa { display: block; animation: fadeIn 0.6s; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ESTILO DE TARJETAS SIN IMÁGENES */
+        .productos-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 25px; 
+            margin-top: 40px; 
+        }
+
+        .producto { 
+            background: var(--tarjeta); 
+            padding: 40px 20px; 
+            border-radius: 20px; 
+            text-align: center; 
+            border: 1px solid #222; 
+            transition: 0.4s; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center;
+        }
+
+        .producto:hover { 
+            border-color: var(--naranja); 
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 102, 0, 0.1);
+        }
+
+        .producto h3 { 
+            color: var(--blanco); 
+            font-size: 1.5rem; 
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .precio { 
+            font-size: 3rem; 
+            color: var(--naranja); 
+            font-weight: 800; 
+            margin: 15px 0; 
+        }
+
+        .detalles { 
+            color: #888; 
+            font-size: 0.95rem; 
+            font-style: italic;
+        }
+
+        .badge {
+            background: #222;
+            color: var(--naranja);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* INICIO */
+        .banner-inicio {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), #111;
+            padding: 50px;
+            border-radius: 20px;
+            border-left: 8px solid var(--naranja);
+            text-align: left;
+        }
+
+        /* FOOTER */
+        footer { 
+            background: #000; 
+            padding: 60px 20px; 
+            text-align: center; 
+            border-top: 3px solid var(--naranja); 
+            margin-top: 80px; 
+        }
+
+        .btn-contacto { 
+            display: inline-block; 
+            background: var(--naranja); 
+            color: #000; 
+            padding: 18px 40px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            border-radius: 50px; 
+            margin: 10px; 
+            font-size: 1.1rem; 
+            transition: 0.3s; 
+        }
+
+        .btn-whatsapp { background: #25d366; color: white; }
+        
+        .btn-contacto:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        @media (max-width: 600px) {
+            .logo-text { font-size: 1.6rem; }
+            .precio { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <span class="logo-text">Agua Destilada</span>
+    <nav>
+        <button id="btn-inicio" onclick="ver('inicio')">Nuestra Marca</button>
+        <button id="btn-compra" class="active" onclick="ver('compra')">Precios</button>
+    </nav>
+</header>
+
+<div class="container">
+    
+    <div id="inicio" class="seccion">
+        <div class="banner-inicio">
+            <h1 style="color: var(--naranja); margin-top: 0; font-size: 2.5rem;">Calidad Garantizada</h1>
+            <p style="font-size: 1.2rem; color: #ccc;">
+                En <strong>Agua Destilada</strong> nos dedicamos a la producción de fluidos automotrices con los más altos estándares de filtrado y desmineralización en la zona de Cañuelas. 
+                <br><br>
+                Nuestros procesos aseguran un producto libre de sales y minerales, ideal para proteger la vida útil de baterías, circuitos de refrigeración y sistemas de limpieza de cristales.
+            </p>
+        </div>
+    </div>
+
+    <div id="compra" class="seccion activa">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 style="text-transform: uppercase; letter-spacing: 3px;">Catálogo por Unidad (5L)</h2>
+            <p style="color: #666;">Precios actualizados para venta directa.</p>
+        </div>
+
+        <div class="productos-grid">
+            
+            <div class="producto">
+                <span class="badge">PROCESO DE ALTA PUREZA</span>
+                <h3>Agua Destilada y Desmineralizada</h3>
+                <span class="precio">$1.650</span>
+                <p class="detalles">Bidón de 5 Litros. Ideal para baterías y radiadores.</p>
+            </div>
+
+            <div class="producto">
+                <span class="badge">PROTECCIÓN TÉRMICA</span>
+                <h3>Anticorrosivo / Refrigerante</h3>
+                <span class="precio">$1.870</span>
+                <p class="detalles">Bidón de 5 Litros. Disponible en color Verde o Rosa.</p>
+            </div>
+
+            <div class="producto">
+                <span class="badge">VISIÓN CRISTALINA</span>
+                <h3>Lava Parabrisas</h3>
+                <span class="precio">$2.500</span>
+                <p class="detalles">Bidón de 5 Litros. Fórmula lista para usar.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer>
+    <h2 style="color: var(--naranja); margin-top: 0; font-size: 1.8rem;">Realizá tu Pedido</h2>
+    <p style="color: #888; margin-bottom: 30px;">Atención inmediata vía WhatsApp o Email.</p>
+    
+    <a href="https://wa.me/5492226554896" target="_blank" class="btn-contacto btn-whatsapp">
+        💬 WhatsApp: 2226554896
+    </a>
+    
+    <a href="mailto:dfwater966@gmail.com" class="btn-contacto">
+        ✉️ dfwater966@gmail.com
+    </a>
+
+    <p style="margin-top: 40px; color: #444; font-size: 0.8rem; letter-spacing: 1px;">
+        INDUSTRIA ARGENTINA | CAÑUELAS, BUENOS AIRES
+    </p>
+</footer>
+
+<script>
+    function ver(id) {
+        // Ocultar todas las secciones
+        document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+        // Quitar estado activo de los botones
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        
+        // Mostrar sección elegida
+        document.getElementById(id).classList.add('activa');
+        // Activar botón elegido
+        document.getElementById('btn-' + id).classList.add('active');
+        
+        // Volver arriba al cambiar de pestaña
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
